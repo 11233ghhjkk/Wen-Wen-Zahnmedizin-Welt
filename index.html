@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wen&Wen - 牙科口腔护士专业培训与人力资源平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0f766e, #14b8a6, #5eead4);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffffff, #f0fdfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .nav-menu {
+            background: rgba(15, 118, 110, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-menu li {
+            margin: 0 1rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: block;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            background: rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+        
+        .section:nth-child(even) {
+            background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+        }
+        
+        .section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            color: #0f766e;
+            position: relative;
+            font-weight: 700;
+        }
+        
+        .section h2::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #0f766e, #14b8a6, #5eead4);
+            display: block;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(15, 118, 110, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(20, 184, 166, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0f766e, #14b8a6, #5eead4);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(15, 118, 110, 0.2);
+        }
+        
+        .card h3 {
+            color: #0f766e;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #14b8a6, #5eead4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .course-card {
+            background: linear-gradient(135deg, #ffffff, #f0fdfa);
+            border-left: 5px solid #14b8a6;
+            position: relative;
+        }
+        
+        .course-level {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #14b8a6;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><pattern id="pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="20" fill="url(%23pattern)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin: 3rem 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #ffffff, #5eead4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #14b8a6, #5eead4);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin: 2rem 0;
+            align-items: center;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(15, 118, 110, 0.1);
+            margin: 0 2rem;
+            position: relative;
+        }
+        
+        .timeline-marker {
+            width: 20px;
+            height: 20px;
+            background: #14b8a6;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #14b8a6;
+            z-index: 1;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #0c4a6e, #0369a1, #0284c7);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+        
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #14b8a6, #5eead4);
+            color: #0f766e;
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(20, 184, 166, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.4);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-button.secondary:hover {
+            background: white;
+            color: #0c4a6e;
+        }
+        
+        footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .footer-section h4 {
+            color: #14b8a6;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .section h2 { font-size: 2.2rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item { flex-direction: column !important; align-items: flex-start; }
+            .timeline-content { margin: 0 0 0 3rem; }
+            .timeline-marker { position: absolute; left: 11px; }
+            .nav-menu ul { flex-direction: column; align-items: center; }
+            .nav-menu li { margin: 0.5rem 0; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .hero-badges { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="container">
+                <h1>Wen&Wen</h1>
+                <p class="subtitle">牙科口腔护士专业培训与人力资源平台</p>
+                <div class="hero-badges">
+                    <span class="badge">🦷 专业认证</span>
+                    <span class="badge">📚 进修培训</span>
+                    <span class="badge">👥 人才匹配</span>
+                    <span class="badge">🇩🇪 德国标准</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-menu">
+        <div class="container">
+            <ul>
+                <li><a href="#courses">培训课程</a></li>
+                <li><a href="#programs">进修项目</a></li>
+                <li><a href="#services">人力资源</a></li>
+                <li><a href="#process">学习路径</a></li>
+                <li><a href="#success">成功案例</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="courses">
+        <div class="container">
+            <h2>专业培训课程体系</h2>
+            <div class="grid grid-3">
+                <div class="card course-card">
+                    <div class="course-level">基础级</div>
+                    <div class="card-icon">🏥</div>
+                    <h3>德国牙科诊所适应课程</h3>
+                    <p>专为中国口腔护士设计的德国工作环境适应培训，涵盖工作流程、医疗器械、患者沟通等核心技能。</p>
+                    <ul class="feature-list">
+                        <li>德国牙科诊所工作流程详解</li>
+                        <li>医疗器械操作标准化培训</li>
+                        <li>患者接待与沟通技巧</li>
+                        <li>医疗安全与感染控制</li>
+                        <li>德语医学专业术语</li>
+                    </ul>
+                </div>
+
+                <div class="card course-card">
+                    <div class="course-level">进阶级</div>
+                    <div class="card-icon">🔬</div>
+                    <h3>现代牙科技术进修</h3>
+                    <p>紧跟德国牙科前沿技术，提升专业技能水平，为职业发展奠定坚实基础。</p>
+                    <ul class="feature-list">
+                        <li>数字化牙科影像技术</li>
+                        <li>种植牙护理专业技能</li>
+                        <li>口腔预防保健新理念</li>
+                        <li>美学修复护理技术</li>
+                        <li>疼痛管理与心理护理</li>
+                    </ul>
+                </div>
+
+                <div class="card course-card">
+                    <div class="course-level">专家级</div>
+                    <div class="card-icon">🎓</div>
+                    <h3>认证考试准备课程</h3>
+                    <p>针对德国口腔护士认证考试的专项辅导，确保顺利通过各项专业评估。</p>
+                    <ul class="feature-list">
+                        <li>认证考试大纲详解</li>
+                        <li>实操技能模拟训练</li>
+                        <li>理论知识强化复习</li>
+                        <li>考试技巧与心理准备</li>
+                        <li>一对一个性化辅导</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem;">培训成果统计</h2>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem;">专业、高效、可信赖的培训服务</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">认证通过率</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">培训学员</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">合作诊所</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">月贴心服务</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="programs">
+        <div class="container">
+            <h2>个性化进修项目</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>能力评估与规划</h3>
+                    <p>我们为每位学员提供专业的能力评估，制定个性化的学习计划和职业发展路径。</p>
+                    <ul class="feature-list">
+                        <li>专业技能水平测评</li>
+                        <li>德语能力评估</li>
+                        <li>个人发展目标制定</li>
+                        <li>学习进度跟踪</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🌐</div>
+                    <h3>在线与线下结合</h3>
+                    <p>灵活的学习模式，满足不同学员的时间安排和学习偏好。</p>
+                    <ul class="feature-list">
+                        <li>在线理论课程学习</li>
+                        <li>实地诊所实习机会</li>
+                        <li>一对一导师指导</li>
+                        <li>小组讨论与案例分析</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🏆</div>
+                    <h3>国际认证证书</h3>
+                    <p>完成培训后获得德国官方认可的专业证书，为职业发展增添重要砝码。</p>
+                    <ul class="feature-list">
+                        <li>德国牙科协会认证</li>
+                        <li>欧盟通用资格证书</li>
+                        <li>继续教育学分认定</li>
+                        <li>专业技能等级证明</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💼</div>
+                    <h3>就业指导服务</h3>
+                    <p>提供全方位的就业支持，帮助学员顺利融入德国牙科行业。</p>
+                    <ul class="feature-list">
+                        <li>简历优化与面试培训</li>
+                        <li>诊所参观与文化适应</li>
+                        <li>工作机会推荐</li>
+                        <li>入职后跟踪服务</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <h2>人力资源服务</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>精准人才匹配</h3>
+                    <p>基于AI算法的智能匹配系统，为诊所和护士提供最佳的双向选择。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📞</div>
+                    <h3>24/7支持热线</h3>
+                    <p>提供全天候的专业咨询服务，解决工作中遇到的各种问题。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h3>持续职业发展</h3>
+                    <p>定期举办行业交流活动，提供持续的专业发展机会。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="process">
+        <div class="container">
+            <h2>学习发展路径</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>第一阶段：基础评估</h3>
+                        <p>全面评估现有技能水平，制定个性化学习计划，开始基础适应课程学习。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                    <div style="flex: 1;"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div style="flex: 1;"></div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>第二阶段：技能提升</h3>
+                        <p>深入学习德国牙科护理标准，掌握现代牙科技术，提升专业技能水平。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>第三阶段：实习实践</h3>
+                        <p>在合作诊所进行实地实习，将理论知识转化为实践能力，积累工作经验。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                    <div style="flex: 1;"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div style="flex: 1;"></div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>第四阶段：认证考试</h3>
+                        <p>参加德国官方认证考试，获得正式的专业资格证书。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>第五阶段：就业推荐</h3>
+                        <p>获得工作推荐，成功入职德国牙科诊所，开启新的职业生涯。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                    <div style="flex: 1;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="success">
+        <div class="container">
+            <h2>学员成功故事</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>李雪梅 - 来自北京</h3>
+                    <p style="font-style: italic; color: #666; margin: 1rem 0;">
+                        "通过Wen&Wen的培训，我不仅顺利通过了德国的认证考试，还在慕尼黑找到了理想的工作。这里的老师非常专业，课程设计也很实用。"
+                    </p>
+                    <div style="background: #f0fdfa; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>成就：</strong>6个月完成培训，现就职于慕尼黑知名牙科诊所
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>王丽华 - 来自上海</h3>
+                    <p style="font-style: italic; color: #666; margin: 1rem 0;">
+                        "从零基础到获得德国认证，Wen&Wen陪伴了我整个学习过程。现在我在法兰克福工作，薪水是国内的3倍！"
+                    </p>
+                    <div style="background: #f0fdfa; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>成就：</strong>零基础起步，现担任资深牙科护士
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <div class="container">
+                <h2 style="color: white; margin-bottom: 1rem;">开启您的德国牙科护士职业之路</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9;">
+                    专业培训 × 认证考试 × 就业推荐 = 成功的职业转型
+                </p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-button pulse">立即报名咨询</a>
+                    <a href="#" class="cta-button secondary">下载课程手册</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <ul>
